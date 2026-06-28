@@ -1,0 +1,21 @@
+machines:
+  lenovo-i5:
+    role: hq
+    os: windows
+    ip_address: "127.0.0.1"
+    ssh_user: "subrata"
+    max_concurrency: 5
+
+  legion-slim7:
+    role: worker-heavy
+    os: linux
+    ip_address: "192.168.0.50"
+    ssh_user: "subrata"
+    max_concurrency: 3
+
+  slidebook:
+    role: worker-utility
+    os: linux
+    ip_address: "192.168.0.60"
+    ssh_user: "subrata"
+    max_concurrency: 2

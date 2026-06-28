@@ -1,0 +1,35 @@
+projects:
+  money-monique:
+    priority: high
+    max_daily_spend: 15.0 # GBP or credit equivalent
+    allowed_tiers: [A, B, C]
+    preferred_machine: legion-slim7
+    verify_command: "pytest tests/"
+
+  binapani-core:
+    priority: high
+    max_daily_spend: 10.0
+    allowed_tiers: [A, B, C]
+    preferred_machine: legion-slim7
+    verify_command: "npm run build && npm test"
+
+  aspra:
+    priority: medium
+    max_daily_spend: 5.0
+    allowed_tiers: [A, B]
+    preferred_machine: lenovo-i5
+    verify_command: "pytest"
+
+  marketing-site:
+    priority: medium
+    max_daily_spend: 2.0
+    allowed_tiers: [A, B]
+    preferred_machine: lenovo-i5
+    verify_command: "npm run build"
+
+  old-experiment:
+    priority: low
+    max_daily_spend: 0.5
+    allowed_tiers: [A]
+    preferred_machine: slidebook
+    verify_command: "eslint ."

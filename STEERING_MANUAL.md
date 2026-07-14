@@ -36,9 +36,9 @@ Here is an end-to-end example using **UKC (`prj/qs/cc/ukc/plan`)**:
    ```
 
 ### Lane C: Monitor (Live Control Tower — recommended)
-For a smooth, always-on browser view of every parallel worker, start the **Control Tower**:
+For a smooth, always-on browser view of every parallel worker, start the **Control Tower** (Rust binary):
 ```bash
-python3 /home/subrata/hub/dev/pl/tools/driver/control_tower.py
+/home/subrata/hub/prj/pl/drv/code/driver/target/release/control_tower
 ```
 Then open **http://127.0.0.1:7777** in your browser. It gives you:
 * a top bar with live counts (pending / running / done / failed) and total AIU spend;
@@ -56,7 +56,7 @@ It is zero-dependency (Python stdlib only) and reads the queue and logs **read-o
 
 **Terminal-only alternative** (no browser):
 ```bash
-watch -n 5 'python3 /home/subrata/hub/dev/pl/tools/driver/driver.py status'
+watch -n 5 '/home/subrata/hub/prj/pl/drv/code/driver/target/release/driver status'
 ```
 You will see real-time updates as tasks execute:
 ```
@@ -99,7 +99,7 @@ running: prj/qs/cc/ukc/plan (Task #11) · L4-Opus · elapsed 45s
 | **Remove** | `driver cancel <id>` | Remove a job from the queue (or ✕ in the tower; running jobs are protected) |
 | **Hold** | `driver hold <id> [--release]` | Skip a queued job without removing it (or untick its checkbox in the tower) |
 | **Live** | `driver status` | Instant live progress snapshot of all jobs |
-| **Dashboard** | `python3 .../driver/control_tower.py` → http://127.0.0.1:7777 | Browser control tower: live tabs + auto-tailing transcripts |
+| **Dashboard** | `control_tower` (Rust binary) → http://127.0.0.1:7777 | Browser control tower: live tabs + auto-tailing transcripts |
 | **Logs** | `driver logs <task_id> --tail 40` | View the exact step-by-step transcript of a job |
 | **Merge** | `driver converge <project>` | Integrate parallel `drv/*` branches safely |
 
@@ -119,6 +119,18 @@ You can organically scale your workspace to handle multiple streams of work in p
   * **Enqueue order** — with equal priority, earlier-queued jobs run first.
   * **Reprioritise anytime** — **drag pending jobs** in the control tower (top runs next), or run `driver reorder --order <ids>` (first id = highest priority). Only *pending* jobs can be reordered; running/done are fixed.
   * View the current order anytime with `driver queue` or the tower's left column.
+
+> **Active implementation:** the Rust driver at `prj/pl/drv/code/driver`
+> (binary: `target/release/driver`, `target/release/control_tower`).
+> The Python reference at `dev/pl/tools/driverP` is a **frozen compatibility
+> oracle**, not a second active implementation. Do not implement governed mode
+> in the Python reference.
+>
+> **Governed in-flight cancellation** (stopping a running agent mid-task) is a
+> **new capability** planned in the Kaj roadmap (`RUDR_KAJ_IMPLEMENTATION_ROADMAP.md`
+> R2/KJ-G2). The existing two-lane queue protects running jobs from deletion,
+> but that is **not** a governed kill switch. Do not describe current
+> `driver cancel` as governed cancellation.
 
 ---
 

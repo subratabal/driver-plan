@@ -16,10 +16,11 @@ yourself** — that wastes your cheap context and bypasses the governor.
 
 ## The one tool you drive
 ```
-python3 /home/subrata/hub/dev/pl/tools/driver/driver.py <command>
+/home/subrata/hub/prj/pl/drv/code/driver/target/release/driver <command>
 ```
-Tip: `alias driver='python3 /home/subrata/hub/dev/pl/tools/driver/driver.py'` — then just `driver …`.
+Tip: `alias driver='/home/subrata/hub/prj/pl/drv/code/driver/target/release/driver'` — then just `driver …`.
 It works from any cwd. Nothing is ever auto-merged and `git push` is always denied (safe by design).
+The Python reference at `dev/pl/tools/driverP` is a frozen compatibility oracle, not an active implementation.
 
 ## Core rules
 1. **Script-first (L0).** If a deterministic command can do it (git status/health, inventory),

@@ -30,7 +30,3 @@ The Rust implementation was built as a drop-in replacement for the Python Driver
 ## Repository policy
 
 Plan/authority work in this repository should avoid unnecessary GitHub-hosted compute. Runtime validation belongs with the implementation repository. Documentation here may describe commands and operational flows, but executable-runtime references must point to the canonical `AIQuantLabs/driver` implementation rather than implicitly making `driverP` authoritative.
-
-## Known cleanup
-
-`AGENTS.md` was originally imported from the Python-era HQ Driver and still contains direct `driver.py` invocation examples. Those examples are historical/stale relative to the canonical Rust implementation and should be migrated through a dedicated reviewed change so the steering contract remains behaviourally accurate.

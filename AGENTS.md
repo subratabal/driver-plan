@@ -15,12 +15,20 @@ verify gates, merges) and picks the right model *per task*. **You do not write p
 yourself** — that wastes your cheap context and bypasses the governor.
 
 ## The one tool you drive
+```bash
+driver <command>
 ```
+`driver` is the canonical Rust CLI from `AIQuantLabs/driver` and should be installed or exposed on
+`PATH` on the controller machine. In this workspace, the built binary is:
+
+```bash
 /home/subrata/hub/prj/pl/drv/code/driver/target/release/driver <command>
 ```
 Tip: `alias driver='/home/subrata/hub/prj/pl/drv/code/driver/target/release/driver'` — then just `driver …`.
-It works from any cwd. Nothing is ever auto-merged and `git push` is always denied (safe by design).
-The Python reference at `dev/pl/tools/driverP` is a frozen compatibility oracle, not an active implementation.
+The Rust CLI is a drop-in replacement over the same HQ configuration, queue, session, audit, and
+worktree paths. The frozen Python implementation in `subratabal/driverP` is a reference/oracle only
+and must not be used as the operational default. Nothing is ever auto-merged and `git push` is always
+denied (safe by design).
 
 ## Core rules
 1. **Script-first (L0).** If a deterministic command can do it (git status/health, inventory),
@@ -81,7 +89,7 @@ what's happening, they steer. Two hard rules make that possible:
 
 ---
 
-## Command reference (all verified against `driver.py`)
+## Command reference (verified against the canonical Rust `driver` CLI)
 
 | Command | What it does | When you use it |
 |---|---|---|
@@ -174,4 +182,3 @@ entire purpose is to **push routine to L0 (scripts, $0)** and match model streng
 — **but never at the expense of quality.** Coding always runs on at least gpt-5.4 (the floor), most
 coding on opus, and every branch is peer-reviewed by an equal-or-higher model before it can merge.
 Optimise cost by *not wasting strong models on weak work*; never by lowering the bar.
-
